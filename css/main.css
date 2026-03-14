@@ -10,13 +10,10 @@
   --dark-color: #0a0015;
 }
 
-/* ===== CANVAS KEMBANG API ===== */
 #fireworks {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
   z-index: 2;
   pointer-events: none;
 }
@@ -32,13 +29,100 @@ body {
   position: relative;
 }
 
+/* ===== TOMBOL PLAY ===== */
+.play-btn-wrapper {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 0, 21, 0.85);
+  backdrop-filter: blur(6px);
+  transition: opacity 0.6s ease;
+}
+
+.play-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #6c3483, #9b59b6);
+  border: none;
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  cursor: pointer;
+  box-shadow: 0 0 40px rgba(155, 89, 182, 0.6);
+  transition: transform 0.2s, box-shadow 0.2s;
+  color: #fff;
+}
+
+.play-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 60px rgba(155, 89, 182, 0.9);
+}
+
+.play-btn span {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.play-btn p {
+  font-size: 0.65rem;
+  font-family: 'Georgia', serif;
+  letter-spacing: 0.1em;
+  opacity: 0.9;
+}
+
+/* ===== LIRIK ===== */
+.lyrics-container {
+  position: fixed;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  text-align: center;
+  pointer-events: none;
+  width: 90%;
+  max-width: 700px;
+}
+
+.lyric-line {
+  font-family: 'Georgia', serif;
+  font-size: 1.5rem;
+  font-style: italic;
+  color: #f0e0ff;
+  text-shadow:
+    0 0 10px rgba(180, 100, 255, 0.9),
+    0 0 30px rgba(155, 89, 182, 0.6);
+  line-height: 2;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+  letter-spacing: 0.03em;
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.lyric-line.fade-out {
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media screen and (max-width: 574px) {
+  .lyric-line { font-size: 1.1rem; }
+}
+
+/* ===== NIGHT ===== */
 .night {
   position: fixed;
-  left: 50%;
-  top: 0;
+  left: 50%; top: 0;
   transform: translateX(-50%);
-  width: 100%;
-  height: 100%;
+  width: 100%; height: 100%;
   filter: blur(0.1vmin);
   z-index: 1;
   background-image:
@@ -52,20 +136,13 @@ body {
 
 .flowers {
   position: fixed;
-  bottom: 0;
-  left: 50%;
+  bottom: 0; left: 50%;
   transform: translateX(-50%) scale(0.9);
   transform-origin: bottom center;
   z-index: 3;
 }
 
-.flower {
-  position: absolute;
-  bottom: 10vmin;
-  transform-origin: bottom center;
-  z-index: 10;
-  --fl-speed: 0.8s;
-}
+.flower { position: absolute; bottom: 10vmin; transform-origin: bottom center; z-index: 10; --fl-speed: 0.8s; }
 .flower--1 { -webkit-animation: moving-flower-1 4s linear infinite; animation: moving-flower-1 4s linear infinite; }
 .flower--1 .flower__line { height: 70vmin; -webkit-animation-delay: 0.3s; animation-delay: 0.3s; }
 .flower--1 .flower__line__leaf--1 { -webkit-animation: blooming-leaf-right var(--fl-speed) 1.6s backwards; animation: blooming-leaf-right var(--fl-speed) 1.6s backwards; }
@@ -108,13 +185,13 @@ body {
 .flower__line__leaf--6 { top: -2%; left: -450%; transform-origin: right; transform: rotate(-70deg) rotateY(30deg) scale(0.6); }
 .flower__light { position: absolute; bottom: 0vmin; width: 1vmin; height: 1vmin; background-color: #d7bde2; border-radius: 50%; filter: blur(0.2vmin); -webkit-animation: light-ans 4s linear infinite backwards; animation: light-ans 4s linear infinite backwards; }
 .flower__light:nth-child(odd) { background-color: #a569bd; }
-.flower__light--1 { left: -2vmin; -webkit-animation-delay: 1s;   animation-delay: 1s; }
-.flower__light--2 { left: 3vmin;  -webkit-animation-delay: 0.5s; animation-delay: 0.5s; }
+.flower__light--1 { left: -2vmin; -webkit-animation-delay: 1s; animation-delay: 1s; }
+.flower__light--2 { left: 3vmin; -webkit-animation-delay: 0.5s; animation-delay: 0.5s; }
 .flower__light--3 { left: -6vmin; -webkit-animation-delay: 0.3s; animation-delay: 0.3s; }
-.flower__light--4 { left: 6vmin;  -webkit-animation-delay: 0.9s; animation-delay: 0.9s; }
+.flower__light--4 { left: 6vmin; -webkit-animation-delay: 0.9s; animation-delay: 0.9s; }
 .flower__light--5 { left: -1vmin; -webkit-animation-delay: 1.5s; animation-delay: 1.5s; }
-.flower__light--6 { left: -4vmin; -webkit-animation-delay: 3s;   animation-delay: 3s; }
-.flower__light--7 { left: 3vmin;  -webkit-animation-delay: 2s;   animation-delay: 2s; }
+.flower__light--6 { left: -4vmin; -webkit-animation-delay: 3s; animation-delay: 3s; }
+.flower__light--7 { left: 3vmin; -webkit-animation-delay: 2s; animation-delay: 2s; }
 .flower__light--8 { left: -6vmin; -webkit-animation-delay: 3.5s; animation-delay: 3.5s; }
 .flower__grass { --c: #159faa; --line-w: 1.5vmin; position: absolute; bottom: 12vmin; left: -7vmin; display: flex; flex-direction: column; align-items: flex-end; z-index: 20; transform-origin: bottom center; transform: rotate(-48deg) rotateY(40deg); }
 .flower__grass--1 { -webkit-animation: moving-grass 2s linear infinite; animation: moving-grass 2s linear infinite; }

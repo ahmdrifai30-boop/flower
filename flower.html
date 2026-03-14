@@ -10,10 +10,25 @@
 </head>
 <body class="container">
 
-  <!-- Canvas kembang api (paling belakang) -->
+  <audio id="bg-music" src="song.mp3"></audio>
+
+  <!-- Tombol play -->
+  <div class="play-btn-wrapper" id="play-wrapper">
+    <button class="play-btn" id="play-btn">
+      <span>▶</span>
+      <p>Tap to play</p>
+    </button>
+  </div>
+
+  <!-- Canvas kembang api -->
   <canvas id="fireworks"></canvas>
 
-  <!-- Pembuat code: https://codepen.io/mdusmanansari/pen/BamepLe -->
+  <!-- Lirik -->
+  <div class="lyrics-container">
+    <div class="lyrics-text" id="lyrics"></div>
+  </div>
+
+  <!-- Bunga -->
   <div class="night"></div>
   <div class="flowers">
     <div class="flower flower--1">
@@ -202,5 +217,70 @@
   </div>
 
   <script src="main.js"></script>
+  <script>
+    const music = document.getElementById('bg-music');
+    const playWrapper = document.getElementById('play-wrapper');
+    const playBtn = document.getElementById('play-btn');
+    const lyricsEl = document.getElementById('lyrics');
+
+    // Timing dari LRC yang sudah disinkronkan
+   const lyrics = [
+  { time: 3.50,  text: "Hope I didn't speak too soon" },
+  { time: 7.00,  text: "My eyes have always" },
+  { time: 10.20, text: "Followed you around the room" },
+  { time: 14.10, text: "'Cause you're the only" },
+  { time: 17.65, text: "God that I will ever need" },
+  { time: 21.20, text: "I'm holding on" },
+  { time: 24.70, text: "I'm waiting for the moment" },
+  { time: 28.40, text: "For my heart to be unbroken by the seams" },
+  { time: 36.00, text: "" },
+  { time: 57.40, text: "Let me fly you to the moon" },
+  { time: 61.00, text: "My eyes have always followed you around the room" },
+  { time: 67.80, text: "'Cause you're the only" },
+  { time: 71.40, text: "God that I will ever need" },
+  { time: 74.90, text: "I'm holding on" },
+  { time: 78.50, text: "I'm waiting for the moment to find me" },
+];
+
+    let lastIndex = -1;
+
+    function checkLyrics() {
+      const t = music.currentTime;
+      let activeIndex = -1;
+
+      for (let i = lyrics.length - 1; i >= 0; i--) {
+        if (t >= lyrics[i].time) {
+          activeIndex = i;
+          break;
+        }
+      }
+
+      if (activeIndex !== lastIndex) {
+        lastIndex = activeIndex;
+
+        // Fade out baris lama
+        const oldLines = lyricsEl.querySelectorAll('.lyric-line');
+        oldLines.forEach(l => l.classList.add('fade-out'));
+        setTimeout(() => oldLines.forEach(l => l.remove()), 500);
+
+        // Tampilkan baris baru (skip kalau instrumental/kosong)
+        if (activeIndex !== -1 && lyrics[activeIndex].text !== "") {
+          setTimeout(() => {
+            const p = document.createElement('p');
+            p.classList.add('lyric-line');
+            p.textContent = lyrics[activeIndex].text;
+            lyricsEl.appendChild(p);
+          }, 200);
+        }
+      }
+    }
+
+    playBtn.addEventListener('click', () => {
+      music.play();
+      playWrapper.style.opacity = '0';
+      setTimeout(() => playWrapper.style.display = 'none', 600);
+      setInterval(checkLyrics, 100);
+    });
+  </script>
 </body>
 </html>
