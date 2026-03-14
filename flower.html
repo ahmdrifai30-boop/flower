@@ -10,7 +10,8 @@
 </head>
 <body class="container">
 
-  <audio id="bg-music" src="song.mp3"></audio>
+  <!-- OPTIMASI: preload="none" supaya mp3 tidak didownload sebelum user klik play -->
+  <audio id="bg-music" src="song.mp3" preload="none"></audio>
 
   <!-- Tombol play -->
   <div class="play-btn-wrapper" id="play-wrapper">
@@ -23,12 +24,12 @@
   <!-- Canvas kembang api -->
   <canvas id="fireworks"></canvas>
 
-  <!-- Lirik -->
+  <!-- Lirik — struktur tidak diubah sama sekali -->
   <div class="lyrics-container">
     <div class="lyrics-text" id="lyrics"></div>
   </div>
 
-  <!-- Bunga -->
+  <!-- Bunga — tidak diubah sama sekali -->
   <div class="night"></div>
   <div class="flowers">
     <div class="flower flower--1">
@@ -223,26 +224,26 @@
     const playBtn = document.getElementById('play-btn');
     const lyricsEl = document.getElementById('lyrics');
 
-    // Timing dari LRC yang sudah disinkronkan
-   const lyrics = [
-  { time: 3.50,  text: "Hope I didn't speak too soon" },
-  { time: 7.00,  text: "My eyes have always" },
-  { time: 10.20, text: "Followed you around the room" },
-  { time: 14.10, text: "'Cause you're the only" },
-  { time: 17.65, text: "God that I will ever need" },
-  { time: 21.20, text: "I'm holding on" },
-  { time: 24.70, text: "I'm waiting for the moment" },
-  { time: 28.40, text: "For my heart to be unbroken by the seams" },
-  { time: 36.00, text: "" },
-  { time: 57.40, text: "Let me fly you to the moon" },
-  { time: 61.00, text: "My eyes have always followed you around the room" },
-  { time: 67.80, text: "'Cause you're the only" },
-  { time: 71.40, text: "God that I will ever need" },
-  { time: 74.90, text: "I'm holding on" },
-  { time: 78.50, text: "I'm waiting for the moment to find me" },
-];
+    const lyrics = [
+      { time: 3.50,  text: "Hope I didn't speak too soon" },
+      { time: 7.00,  text: "My eyes have always" },
+      { time: 10.20, text: "Followed you around the room" },
+      { time: 14.10, text: "'Cause you're the only" },
+      { time: 17.65, text: "God that I will ever need" },
+      { time: 21.20, text: "I'm holding on" },
+      { time: 24.70, text: "I'm waiting for the moment" },
+      { time: 28.40, text: "For my heart to be unbroken by the seams" },
+      { time: 36.00, text: "" },
+      { time: 57.40, text: "Let me fly you to the moon" },
+      { time: 61.00, text: "My eyes have always followed you around the room" },
+      { time: 67.80, text: "'Cause you're the only" },
+      { time: 71.40, text: "God that I will ever need" },
+      { time: 74.90, text: "I'm holding on" },
+      { time: 78.50, text: "I'm waiting for the moment to find me" },
+    ];
 
     let lastIndex = -1;
+    let rafId = null;
 
     function checkLyrics() {
       const t = music.currentTime;
@@ -258,12 +259,11 @@
       if (activeIndex !== lastIndex) {
         lastIndex = activeIndex;
 
-        // Fade out baris lama
+        // Sama persis dengan kode asli — struktur DOM tidak berubah
         const oldLines = lyricsEl.querySelectorAll('.lyric-line');
         oldLines.forEach(l => l.classList.add('fade-out'));
         setTimeout(() => oldLines.forEach(l => l.remove()), 500);
 
-        // Tampilkan baris baru (skip kalau instrumental/kosong)
         if (activeIndex !== -1 && lyrics[activeIndex].text !== "") {
           setTimeout(() => {
             const p = document.createElement('p');
@@ -273,13 +273,23 @@
           }, 200);
         }
       }
+
+      rafId = requestAnimationFrame(checkLyrics);
     }
 
     playBtn.addEventListener('click', () => {
       music.play();
       playWrapper.style.opacity = '0';
-      setTimeout(() => playWrapper.style.display = 'none', 600);
-      setInterval(checkLyrics, 100);
+      setTimeout(() => { playWrapper.style.display = 'none'; }, 600);
+
+      // SATU-SATUNYA perubahan JS: ganti setInterval(checkLyrics, 100) → requestAnimationFrame
+      rafId = requestAnimationFrame(checkLyrics);
+    });
+
+    // Bersihkan saat musik selesai
+    music.addEventListener('ended', () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
     });
   </script>
 </body>
